@@ -1,0 +1,14 @@
+export type Role = 'owner' | 'manager' | 'stock_operator' | 'sales' | 'viewer';
+export type Membership = { company_id: string; user_id: string; role: Role; active: boolean; access_scope: 'company' | 'branches' };
+export type Company = { id: string; name: string; slug: string };
+export type Branch = { id: string; company_id: string; name: string; code: string; active: boolean };
+export type Category = { id: string; name: string; slug: string; active: boolean };
+export type Collection = { id: string; name: string; slug: string; description: string; published: boolean };
+export type ProductRow = { id: string; name: string; slug: string; description: string; category_id: string | null; price_cents: number; published: boolean };
+export type VariantRow = { id: string; product_id: string; color: string; color_hex: string; size: string; sku: string; active: boolean };
+export type Photo = { id: string; product_id: string; image_path: string; alt_text: string; position: number; active: boolean };
+export type Location = { id: string; name: string; branch_id: string | null; active: boolean; online_enabled: boolean };
+export type Balance = { variant_id: string; stock_location_id: string; physical: number; reserved: number; available: number };
+export type Movement = { id: string; variant_id: string; stock_location_id: string; kind: string; quantity_delta: number; reason: string; actor_user_id: string; created_at: string; physical_before: number; physical_after: number };
+export type Settings = { company_id: string; display_name: string; theme: 'lume' | 'violeta'; primary_color: string; background_color: string; text_color: string; logo_path: string | null; banner_path: string | null; banner_title: string; featured_collection_id: string | null };
+export const roleNames: Record<Role, string> = { owner: 'Administrador', manager: 'Gerente', stock_operator: 'Estoque', sales: 'Operador de caixa', viewer: 'Somente leitura' };
